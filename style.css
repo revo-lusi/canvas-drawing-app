@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  /* 100dvh menyesuaikan tinggi layar HP secara akurat meski address bar muncul/hilang */
+  min-height: 100dvh;
+  background-color: #1e293b;
+  overflow: hidden;
+  touch-action: none; /* Matikan scroll/zoom */
+  user-select: none;
+  -webkit-user-select: none; /* Khusus Safari/iOS */
+}
+
+h1 {
+  font-family: sans-serif;
+  margin-top: 2rem;
+  color: #eaeaea;
+}
+
+canvas {
+  width: min(
+    92vw,
+    800px
+  ); /* Maksimal 800px di PC, mengecil proporsional di HP */
+  aspect-ratio: 800 / 500; /* Tinggi ikut menyesuaikan rasio secara otomatis */
+  height: auto;
+  margin: 1rem auto 1rem;
+}
+
+button {
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-weight: bold;
+  border: none;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #cbd5e1;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.navigator {
+  display: flex;
+  flex-wrap: wrap; /* Otomatis turun rapi ke baris bawah kalau layar HP sempit */
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+}
+
+.color {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  border: 2px solid #0f172a;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color[data-color="black"] {
+  background-color: black;
+}
+.color[data-color="red"] {
+  background-color: red;
+}
+.color[data-color="#2563eb"] {
+  background-color: #2563eb;
+}
+.color[data-color="#16a34a"] {
+  background-color: #16a34a;
+}
+
+.color.active {
+  transform: scale(1.2);
+  border-color: white;
+}
+
+.brush-size {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  font-family: sans-serif;
+  font-size: 0.9rem;
+}
+
+#line-width {
+  cursor: pointer;
+  accent-color: #38bdf8;
+}
