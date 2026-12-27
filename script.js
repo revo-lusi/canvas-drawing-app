@@ -110,6 +110,7 @@ btnUndo.addEventListener("click", (e) => {
 
 btnClear.addEventListener("click", (e) => {
   c.clearRect(0, 0, canvas.width, canvas.height);
+  c.fillRect(0, 0, canvas.width, canvas.height);
   historyDrawing = [c.getImageData(0, 0, canvas.width, canvas.height)];
 });
 
